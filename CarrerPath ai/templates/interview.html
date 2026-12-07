@@ -1,0 +1,882 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Preparation | CareerPath AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a class="brand" href="/">CareerPath AI</a>
+
+        <a class="back-link" href="/">Back to Dashboard</a>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="intro">
+
+            <span class="eyebrow">
+                CAREERPATH AI • PRACTICE CENTRE
+            </span>
+
+            <h1>Interview Preparation</h1>
+
+            <p>
+                Practise technical questions, understand your mistakes,
+                and track your progress.
+            </p>
+
+        </section>
+
+
+        <!-- ==========================================
+             1. MOCK INTERVIEW SETUP
+        ========================================== -->
+
+        <section class="panel" id="setupPanel">
+
+            <div class="section-title">
+
+                <span class="section-icon">✦</span>
+
+                <div>
+                    <h2>Start a Mock Interview</h2>
+                    <p>Choose a subject and difficulty to begin.</p>
+                </div>
+
+            </div>
+
+            <div class="setup-grid">
+
+                <div class="field">
+
+                    <label for="category">Select Subject</label>
+
+                    <select id="category">
+                        <option value="">Loading categories...</option>
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="difficulty">Select Difficulty</label>
+
+                    <select id="difficulty">
+                        <option value="Beginner">Beginner</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="primary-button"
+                    id="startButton">
+
+                Start Interview <span>→</span>
+
+            </button>
+
+            <p id="setupMessage"
+               class="message"
+               aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- ==========================================
+             2. MOCK INTERVIEW QUESTION PANEL
+        ========================================== -->
+
+        <section class="panel hidden" id="interviewPanel">
+
+            <div class="progress-info">
+
+                <span id="questionCounter">Question 1</span>
+
+                <span id="categoryName"></span>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div id="progressBar"></div>
+
+            </div>
+
+            <div class="question-area">
+
+                <span class="eyebrow">YOUR QUESTION</span>
+
+                <h2 id="questionText"></h2>
+
+            </div>
+
+            <div class="field">
+
+                <label for="answerInput">Your Answer</label>
+
+                <textarea
+                    id="answerInput"
+                    rows="7"
+                    placeholder="Explain your answer clearly. Include examples where possible."
+                ></textarea>
+
+            </div>
+
+            <button type="button"
+                    class="primary-button"
+                    id="submitAnswerButton">
+
+                Submit Answer
+
+            </button>
+
+            <!-- MOCK INTERVIEW FEEDBACK -->
+
+            <div id="feedbackPanel" class="feedback hidden">
+
+                <h3>Answer Evaluation</h3>
+
+                <p id="scoreText" class="score-text"></p>
+
+                <p id="feedbackText"></p>
+
+                <div class="sample-answer">
+
+                    <h4>Sample Answer</h4>
+
+                    <p id="sampleAnswer"></p>
+
+                </div>
+
+                <button type="button"
+                        class="primary-button"
+                        id="nextButton">
+
+                    Next Question
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             3. TOPIC-WISE PRACTICE MODE
+        ========================================== -->
+
+        <section class="panel" id="topicPracticePanel">
+
+            <div class="section-title">
+
+                <span class="section-icon">✧</span>
+
+                <div>
+
+                    <h2>Topic-wise Practice</h2>
+
+                    <p>
+                        Choose a specific topic and improve your technical knowledge.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="setup-grid">
+
+                <div class="field">
+
+                    <label for="topicCategory">Select Subject</label>
+
+                    <select id="topicCategory">
+                        <option value="">Loading subjects...</option>
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="topicDifficulty">Select Difficulty</label>
+
+                    <select id="topicDifficulty">
+
+                        <option value="">Select Difficulty</option>
+
+                        <option value="Beginner">Beginner</option>
+
+                        <option value="Intermediate">Intermediate</option>
+
+                        <option value="Advanced">Advanced</option>
+
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="topicName">Select Topic</label>
+
+                    <select id="topicName" disabled>
+
+                        <option value="">
+                            Select a subject and difficulty first
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="primary-button"
+                    id="startTopicPracticeButton">
+
+                Start Practice <span>→</span>
+
+            </button>
+
+            <p id="topicPracticeMessage"
+               class="message"
+               aria-live="polite"></p>
+
+
+            <!-- TOPIC QUESTION AREA -->
+
+            <div id="topicQuestionPanel" class="hidden">
+
+                <div class="progress-info">
+
+                    <span id="topicQuestionLabel">Topic Practice</span>
+
+                    <span id="topicQuestionDifficulty"></span>
+
+                </div>
+
+                <div class="question-area">
+
+                    <span class="eyebrow">
+                        TOPIC PRACTICE QUESTION
+                    </span>
+
+                    <h2 id="topicQuestionText"></h2>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="topicAnswerInput">Your Answer</label>
+
+                    <textarea
+                        id="topicAnswerInput"
+                        rows="7"
+                        maxlength="10000"
+                        placeholder="Write your answer here. Explain the important concepts clearly."
+                    ></textarea>
+
+                </div>
+
+                <button type="button"
+                        class="primary-button"
+                        id="submitTopicAnswerButton">
+
+                    Evaluate My Answer
+
+                </button>
+
+
+                <!-- TOPIC ANSWER FEEDBACK -->
+
+                <div id="topicFeedbackPanel" class="feedback hidden">
+
+                    <h3>Practice Evaluation</h3>
+
+                    <p id="topicScoreText" class="score-text"></p>
+
+                    <p id="topicFeedbackText"></p>
+
+                    <div class="sample-answer">
+
+                        <h4>Sample Answer</h4>
+
+                        <p id="topicSampleAnswer"></p>
+
+                    </div>
+
+                    <button type="button"
+                            class="secondary-button"
+                            id="tryTopicAgainButton">
+
+                        Practise This Topic Again
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             4. INDIVIDUAL TOPIC PRACTICE HISTORY
+        ========================================== -->
+
+        <section class="panel" id="topicHistoryPanel">
+
+            <div class="section-title">
+
+                <span class="section-icon">◷</span>
+
+                <div>
+
+                    <h2>Topic Practice History</h2>
+
+                    <p>
+                        Review your previous topic-wise practice attempts and answers.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOPIC HISTORY FILTERS -->
+
+            <div class="history-filters">
+
+                <div class="field">
+
+                    <label for="topicHistoryCategory">Subject</label>
+
+                    <select id="topicHistoryCategory">
+
+                        <option value="">All Subjects</option>
+
+                        <option value="Computer Networks">Computer Networks</option>
+
+                        <option value="DBMS">DBMS</option>
+
+                        <option value="DSA">DSA</option>
+
+                        <option value="Java">Java</option>
+
+                        <option value="Python">Python</option>
+
+                        <option value="SQL">SQL</option>
+
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="topicHistoryDifficulty">Difficulty</label>
+
+                    <select id="topicHistoryDifficulty">
+
+                        <option value="">All Difficulties</option>
+
+                        <option value="Beginner">Beginner</option>
+
+                        <option value="Intermediate">Intermediate</option>
+
+                        <option value="Advanced">Advanced</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <button type="button"
+                    class="secondary-button"
+                    id="refreshTopicHistoryButton">
+
+                Refresh Topic History
+
+            </button>
+
+
+            <p id="topicHistoryMessage"
+               class="message"
+               aria-live="polite"></p>
+
+
+            <!-- TOPIC HISTORY SUMMARY -->
+
+            <div id="topicHistorySummary" class="performance-grid">
+
+                <article class="performance-card">
+
+                    <span>Total Practice Attempts</span>
+
+                    <strong id="topicHistoryTotal">0</strong>
+
+                </article>
+
+            </div>
+
+
+            <!-- TOPIC HISTORY RECORDS -->
+
+            <div id="topicHistoryList" class="history-list"></div>
+
+        </section>
+
+
+        <!-- ==========================================
+             5. MOCK INTERVIEW RESULT PANEL
+        ========================================== -->
+
+        <section class="panel hidden" id="resultPanel">
+
+            <span class="eyebrow">INTERVIEW SUMMARY</span>
+
+            <h2>Interview Completed!</h2>
+
+            <p id="finalScore" class="final-score"></p>
+
+            <p id="finalMessage"></p>
+
+            <button type="button"
+                    class="primary-button"
+                    id="restartButton">
+
+                Start Another Interview
+
+            </button>
+
+        </section>
+
+
+<!-- ==========================================
+     6. AI-POWERED PERSONALIZED RECOMMENDATIONS
+========================================== -->
+
+<section class="panel" id="personalizedRecommendationsPanel">
+
+    <div class="section-title">
+
+        <span class="section-icon">✧</span>
+
+        <div>
+            <h2>AI-Powered Learning Recommendations</h2>
+
+            <p>
+                Discover your weak topics and get personalized
+                suggestions based on your practice performance.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- REFRESH BUTTON -->
+
+    <button type="button"
+            class="secondary-button"
+            id="refreshPersonalizedRecommendationsButton">
+
+        Refresh Recommendations
+
+    </button>
+
+    <p id="personalizedRecommendationsMessage"
+       class="message"
+       aria-live="polite"></p>
+
+
+    <!-- PERFORMANCE SUMMARY -->
+
+    <div class="performance-grid">
+
+        <article class="performance-card">
+            <span>Topics Practised</span>
+            <strong id="recommendedTotalTopics">0</strong>
+        </article>
+
+        <article class="performance-card">
+            <span>Practice Attempts</span>
+            <strong id="recommendedTotalAttempts">0</strong>
+        </article>
+
+        <article class="performance-card">
+            <span>Overall Practice Score</span>
+            <strong id="recommendedAverageScore">0%</strong>
+        </article>
+
+        <article class="performance-card">
+            <span>Mock Interviews</span>
+            <strong id="recommendedTotalInterviews">0</strong>
+        </article>
+
+    </div>
+
+
+    <!-- WEAKEST TOPIC -->
+
+    <article class="insights-card">
+
+        <h3>Your Weakest Topic</h3>
+
+        <div id="weakestTopicContent">
+
+            Complete topic practice to discover your weakest topic.
+
+        </div>
+
+    </article>
+
+
+    <!-- PERSONALIZED RECOMMENDATIONS -->
+
+    <article class="insights-card">
+
+        <h3>Recommended Learning Actions</h3>
+
+        <p class="muted">
+            Focus on these topics to improve your technical interview skills.
+        </p>
+
+        <div id="personalizedRecommendationList">
+
+            Your personalized recommendations will appear here.
+
+        </div>
+
+    </article>
+
+
+    <!-- SUBJECT-WISE PERFORMANCE -->
+
+    <article class="chart-card full-chart">
+
+        <h3>Subject-wise Practice Performance</h3>
+
+        <p>
+            Understand your performance across different technical subjects.
+        </p>
+
+        <div id="recommendationSubjectPerformance">
+
+            No subject performance available yet.
+
+        </div>
+
+    </article>
+
+</section>
+
+        <!-- ==========================================
+             6. PERFORMANCE DASHBOARD
+        ========================================== -->
+
+        <section class="panel" id="performancePanel">
+
+            <div class="section-title">
+
+                <span class="section-icon">▦</span>
+
+                <div>
+
+                    <h2>Performance Dashboard</h2>
+
+                    <p>
+                        Your interview progress and learning insights.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFORMANCE SUMMARY -->
+
+            <div class="performance-grid">
+
+                <article class="performance-card">
+
+                    <span>Completed Interviews</span>
+
+                    <strong id="totalInterviews">0</strong>
+
+                    <small>Successfully completed</small>
+
+                </article>
+
+                <article class="performance-card">
+
+                    <span>Average Score</span>
+
+                    <strong id="averageScore">0%</strong>
+
+                    <small>Across completed attempts</small>
+
+                </article>
+
+                <article class="performance-card">
+
+                    <span>Highest Score</span>
+
+                    <strong id="highestScore">0%</strong>
+
+                    <small>Your personal best</small>
+
+                </article>
+
+                <article class="performance-card">
+
+                    <span>Latest Score</span>
+
+                    <strong id="latestScore">0%</strong>
+
+                    <small>Most recent completed attempt</small>
+
+                </article>
+
+            </div>
+
+
+            <!-- PERFORMANCE CHARTS -->
+
+            <div class="dashboard-grid">
+
+                <article class="chart-card">
+
+                    <h3>Score Progression</h3>
+
+                    <p>Your completed interview scores over time.</p>
+
+                    <div class="chart-container">
+
+                        <canvas id="progressChart"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <article class="chart-card">
+
+                    <h3>Difficulty-wise Performance</h3>
+
+                    <p>Average score at each difficulty level.</p>
+
+                    <div class="chart-container">
+
+                        <canvas id="difficultyChart"></canvas>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- SUBJECT-WISE PERFORMANCE -->
+
+            <article class="chart-card full-chart">
+
+                <h3>Subject-wise Performance</h3>
+
+                <p>
+                    Compare your average scores across technical subjects.
+                </p>
+
+                <div class="chart-container subject-chart-container">
+
+                    <canvas id="subjectChart"></canvas>
+
+                </div>
+
+            </article>
+
+
+            <!-- MONTHLY PERFORMANCE -->
+
+            <article class="chart-card full-chart">
+
+                <h3>Monthly Performance Tracking</h3>
+
+                <p>
+                    Track your completed interviews and average scores month by month.
+                </p>
+
+                <div class="chart-container">
+
+                    <canvas id="monthlyPerformanceChart"></canvas>
+
+                </div>
+
+            </article>
+
+
+            <!-- PERSONALIZED IMPROVEMENT PLAN -->
+
+            <article class="insights-card">
+
+                <h3>Personalized Improvement Plan</h3>
+
+                <p class="muted">
+                    Suggestions based on your completed interview answers.
+                </p>
+
+                <div id="recommendations" aria-live="polite">
+
+                    Complete an interview to receive personalized suggestions.
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- ==========================================
+             7. MOCK INTERVIEW HISTORY
+        ========================================== -->
+
+        <section class="panel" id="historyPanel">
+
+            <div class="section-title">
+
+                <span class="section-icon">◷</span>
+
+                <div>
+
+                    <h2>Interview History</h2>
+
+                    <p>
+                        Review previous attempts and their answers.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOCK INTERVIEW HISTORY FILTERS -->
+
+            <div class="history-filters">
+
+                <div class="field">
+
+                    <label for="historyCategory">Subject</label>
+
+                    <select id="historyCategory">
+
+                        <option value="">All Subjects</option>
+
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="historyDifficulty">Difficulty</label>
+
+                    <select id="historyDifficulty">
+
+                        <option value="">All Difficulties</option>
+
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="historyStatus">Status</label>
+
+                    <select id="historyStatus">
+
+                        <option value="">All Attempts</option>
+
+                        <option value="completed">Completed</option>
+
+                        <option value="incomplete">Incomplete</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <button type="button"
+                    class="secondary-button"
+                    id="historyButton">
+
+                Refresh History
+
+            </button>
+
+
+            <div id="historyList" class="history-list"></div>
+
+        </section>
+
+
+        <!-- ==========================================
+             8. MOCK INTERVIEW REVIEW
+        ========================================== -->
+
+        <section class="panel hidden" id="reviewPanel">
+
+            <div class="review-header">
+
+                <div>
+
+                    <span class="eyebrow">PAST ATTEMPT</span>
+
+                    <h2>Interview Review</h2>
+
+                </div>
+
+                <button type="button"
+                        class="secondary-button"
+                        id="closeReviewButton">
+
+                    Close Review
+
+                </button>
+
+            </div>
+
+            <div id="reviewContent"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- INTERVIEW JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='interview.js') }}"></script>
+
+</body>
+
+</html>

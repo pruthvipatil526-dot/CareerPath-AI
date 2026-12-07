@@ -1,0 +1,1170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="CareerPath AI helps students discover skills, explore career opportunities and build personalized learning roadmaps.">
+
+    <title>CareerPath AI | Discover Your Future</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='main.js') }}" defer></script>
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            CareerPath<span>AI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#careers">Careers</a>
+            <a href="#login">Login</a>
+        </div>
+
+        <a href="#register" class="nav-button">
+            Get Started ↗
+        </a>
+
+    </nav>
+
+
+    <!-- MAIN WEBSITE CONTENT -->
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="tag">
+                    ✨ YOUR FUTURE STARTS HERE
+                </div>
+
+                <h1>
+                    Discover Your
+                    <span>Future Career</span>
+                    With AI.
+                </h1>
+
+                <p>
+                    Explore career opportunities, discover your skills
+                    and build a personalized roadmap to achieve
+                    your professional goals.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#register" class="primary-button">
+                        Explore Careers →
+                    </a>
+
+                    <a href="#features" class="secondary-button">
+                        Discover More
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <h3>AI</h3>
+                        <p>Career Guidance</p>
+                    </div>
+
+                    <div>
+                        <h3>360°</h3>
+                        <p>Skill Analysis</p>
+                    </div>
+
+                    <div>
+                        <h3>∞</h3>
+                        <p>Learning Possibilities</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="floating-card card-top">
+                    <span>✦ AI Career Match</span>
+                    <h3>Future Ready</h3>
+                    <small>Discover your potential</small>
+                </div>
+
+                <div class="planet">
+                    <div class="planet-inner">AI</div>
+                </div>
+
+                <div class="floating-card card-bottom">
+                    <span>🚀 Learning Path</span>
+                    <h3>Build Your Skills</h3>
+                    <small>Your journey begins today</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+        <section class="features" id="features">
+
+            <div class="section-heading">
+                <span>SMART CAREER TOOLS</span>
+                <h2>Everything You Need to Grow</h2>
+                <p>Tools to help you plan your professional future.</p>
+            </div>
+
+        
+
+<!-- DASHBOARD CARDS -->
+<div class="feature-grid">
+
+    <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Skills Assessment</h3>
+        <p>Discover your current skills.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Career Recommendations</h3>
+        <p>Explore suitable career paths.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Learning Roadmap</h3>
+        <p>Plan your learning journey.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Interview Preparation</h3>
+        <p>Practice technical questions and receive feedback.</p>
+
+        <a href="/interview" class="feature-btn">
+            Start Interview →
+        </a>
+    </div>
+
+</div>
+
+   
+        </section>
+
+
+        <!-- CAREERS -->
+        <section class="careers" id="careers">
+
+            <div class="section-heading">
+                <span>EXPLORE OPPORTUNITIES</span>
+                <h2>Choose Your Future Direction</h2>
+            </div>
+
+            <div class="career-grid">
+
+                <div class="career-card">
+                    <span>💻</span>
+                    <h3>Software Developer</h3>
+                    <p>Build applications and digital products.</p>
+                    <a href="#features">Explore →</a>
+                </div>
+
+                <div class="career-card">
+                    <span>🤖</span>
+                    <h3>AI Engineer</h3>
+                    <p>Build intelligent systems and AI solutions.</p>
+                    <a href="#features">Explore →</a>
+                </div>
+
+                <div class="career-card">
+                    <span>📈</span>
+                    <h3>Data Analyst</h3>
+                    <p>Transform data into useful insights.</p>
+                    <a href="#features">Explore →</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- REGISTRATION -->
+    <section class="registration" id="register">
+
+        <div class="section-heading">
+            <span>JOIN CAREERPATH AI</span>
+            <h2>Create Your Student Profile</h2>
+            <p>Enter your details to get started.</p>
+        </div>
+
+        <form id="registerForm">
+
+            <label for="studentName">Full Name</label>
+
+            <input type="text"
+                id="studentName"
+                name="name"
+                placeholder="Enter your name"
+                autocomplete="name"
+                required>
+
+            <label for="studentEmail">Email Address</label>
+
+            <input type="email"
+                id="studentEmail"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required>
+
+            <label for="studentPassword">Password</label>
+
+            <input type="password"
+                id="studentPassword"
+                name="password"
+                placeholder="Create password (minimum 8 characters)"
+                minlength="8"
+                autocomplete="new-password"
+                required>
+
+            <button type="submit" class="primary-button">
+                Register Now →
+            </button>
+
+            <p id="registerMessage" role="status"></p>
+
+        </form>
+
+    </section>
+
+
+    <!-- LOGIN -->
+    <section class="registration" id="login">
+
+        <div class="section-heading">
+            <span>WELCOME BACK</span>
+            <h2>Student Login</h2>
+            <p>Login with your registered email and password.</p>
+        </div>
+
+        <form id="loginForm">
+
+            <label for="loginEmail">Email Address</label>
+
+            <input type="email"
+                id="loginEmail"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required>
+
+            <label for="loginPassword">Password</label>
+
+            <input type="password"
+                id="loginPassword"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required>
+
+            <button type="submit" class="primary-button">
+                Login →
+            </button>
+
+            <p id="loginMessage" role="status"></p>
+
+        </form>
+
+    </section>
+
+
+    <!-- STUDENT DASHBOARD -->
+    <section class="registration dashboard-section"
+        id="dashboard"
+        hidden>
+
+        <div class="section-heading">
+
+            <span>YOUR CAREER JOURNEY</span>
+
+            <h2>
+                Welcome,
+                <span id="dashboardName">Student</span>!
+            </h2>
+
+            <p>You are successfully logged in to CareerPath AI.</p>
+
+        </div>
+
+
+        <!-- DASHBOARD CARDS -->
+<div class="feature-grid">
+
+    <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Skills Assessment</h3>
+        <p>Discover your current skills.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Career Recommendations</h3>
+        <p>Explore suitable career paths.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Learning Roadmap</h3>
+        <p>Plan your learning journey.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Interview Preparation</h3>
+        <p>Practice technical questions and receive feedback.</p>
+        <a href="/interview" class="feature-btn">
+            Start Interview →
+        </a>
+    </div>
+
+</div>
+
+
+        <!-- SKILLS ASSESSMENT -->
+        <div class="section-heading">
+
+            <span>TEST YOUR KNOWLEDGE</span>
+            <h2>Skills Assessment</h2>
+            <p>Answer the questions and rate your current skills.</p>
+
+        </div>
+
+
+        <form id="assessmentForm">
+
+            <h3>Part 1: Multiple Choice Questions</h3>
+
+            <p>1. Which language is commonly used for AI development?</p>
+
+            <label>
+                <input type="radio" name="q1" value="a" required>
+                HTML
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="b">
+                Python
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="c">
+                CSS
+            </label>
+
+
+            <p>2. Which language is used to manage relational databases?</p>
+
+            <label>
+                <input type="radio" name="q2" value="a" required>
+                SQL
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="b">
+                HTML
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="c">
+                CSS
+            </label>
+
+
+            <p>3. What does CSS mainly do?</p>
+
+            <label>
+                <input type="radio" name="q3" value="a" required>
+                Store database records
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="b">
+                Style web pages
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="c">
+                Run SQL queries
+            </label>
+
+
+            <p>4. Which data structure stores key-value pairs in Python?</p>
+
+            <label>
+                <input type="radio" name="q4" value="a" required>
+                List
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="b">
+                Dictionary
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="c">
+                String
+            </label>
+
+
+            <hr>
+
+            <h3>Part 2: Rate Your Skills</h3>
+
+            <p>
+                Rate your knowledge from 1 (beginner) to 5 (confident).
+            </p>
+
+
+            <label for="python_rating">Python</label>
+
+            <select id="python_rating"
+                name="python_rating"
+                required>
+
+                <option value="">Choose rating</option>
+                <option value="1">1 - Beginner</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5 - Confident</option>
+
+            </select>
+
+
+            <label for="java_rating">Java</label>
+
+            <select id="java_rating"
+                name="java_rating"
+                required>
+
+                <option value="">Choose rating</option>
+                <option value="1">1 - Beginner</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5 - Confident</option>
+
+            </select>
+
+
+            <label for="html_css_rating">HTML and CSS</label>
+
+            <select id="html_css_rating"
+                name="html_css_rating"
+                required>
+
+                <option value="">Choose rating</option>
+                <option value="1">1 - Beginner</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5 - Confident</option>
+
+            </select>
+
+
+            <label for="javascript_rating">JavaScript</label>
+
+            <select id="javascript_rating"
+                name="javascript_rating"
+                required>
+
+                <option value="">Choose rating</option>
+                <option value="1">1 - Beginner</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5 - Confident</option>
+
+            </select>
+
+
+            <label for="sql_rating">SQL</label>
+
+            <select id="sql_rating"
+                name="sql_rating"
+                required>
+
+                <option value="">Choose rating</option>
+                <option value="1">1 - Beginner</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5 - Confident</option>
+
+            </select>
+
+
+            <label for="problem_solving_rating">Problem Solving</label>
+
+            <select id="problem_solving_rating"
+                name="problem_solving_rating"
+                required>
+
+                <option value="">Choose rating</option>
+                <option value="1">1 - Beginner</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5 - Confident</option>
+
+            </select>
+
+
+            <label for="career_interest">
+                Which career interests you?
+            </label>
+
+            <select id="career_interest"
+                name="career_interest"
+                required>
+
+                <option value="">Choose career</option>
+                <option value="Software Developer">Software Developer</option>
+                <option value="AI Engineer">AI Engineer</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Web Developer">Web Developer</option>
+
+            </select>
+
+
+            <button type="submit" class="primary-button">
+                Submit Assessment →
+            </button>
+
+            <p id="assessmentMessage" role="status"></p>
+
+        </form>
+
+
+        <!-- ASSESSMENT RESULTS -->
+        <section id="assessmentResults"
+            class="results-section"
+            aria-live="polite">
+
+            <div class="section-heading">
+                <span>YOUR PERFORMANCE</span>
+                <h2>Assessment Results</h2>
+                <p>
+                    Here is a summary of your latest skill assessment.
+                </p>
+            </div>
+
+            <div id="resultsContent">
+                <p>Complete your assessment to see your results.</p>
+            </div>
+
+        </section>
+
+
+        <!-- VISUAL SKILL ANALYSIS -->
+        <section id="skillAnalysis"
+            class="results-section skill-analysis-section"
+            aria-live="polite">
+
+            <div class="section-heading">
+                <span>YOUR SKILLS</span>
+                <h2>Visual Skill Analysis</h2>
+                <p>
+                    Understand your current skill levels
+                    through an interactive radar chart.
+                </p>
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="skillChart">
+                    Your skill analysis chart.
+                </canvas>
+
+            </div>
+
+            <p id="skillChartMessage"
+                role="status"
+                aria-live="polite">
+
+                Your skill analysis will appear here.
+
+            </p>
+
+        </section>
+
+
+        <!-- CAREER SKILL GAP ANALYSIS -->
+        <section id="skillGapAnalysis"
+            class="results-section skill-gap-section"
+            aria-live="polite">
+
+            <div class="section-heading">
+
+                <span>IMPROVE YOUR SKILLS</span>
+
+                <h2>Career Skill Gap Analysis</h2>
+
+                <p>
+                    Compare your current skills with the skills
+                    required for your chosen career.
+                </p>
+
+            </div>
+
+
+            <div class="skill-gap-controls">
+
+                <label for="skillGapCareer">
+                    Select Your Target Career
+                </label>
+
+                <select id="skillGapCareer">
+
+                    <option value="">Choose a career</option>
+
+                    <option value="Python Developer">
+                        Python Developer
+                    </option>
+
+                    <option value="Web Developer">
+                        Web Developer
+                    </option>
+
+                    <option value="Java Developer">
+                        Java Developer
+                    </option>
+
+                    <option value="AI Engineer">
+                        AI Engineer
+                    </option>
+
+                    <option value="Data Analyst">
+                        Data Analyst
+                    </option>
+
+                    <option value="Database Developer">
+                        Database Developer
+                    </option>
+
+                </select>
+
+
+                <button type="button"
+                    id="analyzeSkillGapButton"
+                    class="primary-button">
+
+                    Analyze Skill Gap →
+
+                </button>
+
+            </div>
+
+
+            <p id="skillGapMessage"
+                role="status"
+                aria-live="polite">
+
+                Select a career to analyze your skill gaps.
+
+            </p>
+
+
+            <div id="skillGapResults" hidden>
+
+                <div class="skill-gap-readiness">
+
+                    <h3>Career Readiness</h3>
+
+                    <div class="readiness-value">
+
+                        <span id="skillGapReadiness">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="readiness-progress">
+
+                        <div id="skillGapReadinessBar"></div>
+
+                    </div>
+
+                    <p id="skillGapCareerName"></p>
+
+                </div>
+
+
+                <div class="skill-gap-list">
+
+                    <h3>Individual Skill Analysis</h3>
+
+                    <div id="skillGapSkills">
+
+                        <!-- JavaScript loads skill details here -->
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERSONALIZED SKILL IMPROVEMENT PLAN -->
+        <section id="skillImprovementPlan"
+            class="results-section skill-improvement-section"
+            aria-live="polite">
+
+            <div class="section-heading">
+
+                <span>YOUR PERSONALIZED LEARNING JOURNEY</span>
+
+                <h2>Skill Improvement Plan</h2>
+
+                <p>
+                    Follow a personalized learning plan to improve
+                    your skills and prepare for your target career.
+                </p>
+
+            </div>
+
+
+            <div class="skill-plan-controls">
+
+                <label for="skillPlanCareer">
+                    Select Your Target Career
+                </label>
+
+                <select id="skillPlanCareer">
+
+                    <option value="">Choose a career</option>
+
+                    <option value="Python Developer">
+                        Python Developer
+                    </option>
+
+                    <option value="Web Developer">
+                        Web Developer
+                    </option>
+
+                    <option value="Java Developer">
+                        Java Developer
+                    </option>
+
+                    <option value="AI Engineer">
+                        AI Engineer
+                    </option>
+
+                    <option value="Data Analyst">
+                        Data Analyst
+                    </option>
+
+                    <option value="Database Developer">
+                        Database Developer
+                    </option>
+
+                </select>
+
+
+                <button type="button"
+                    id="generateSkillPlanButton"
+                    class="primary-button">
+
+                    Generate Improvement Plan →
+
+                </button>
+
+            </div>
+
+
+            <p id="skillPlanMessage"
+                role="status"
+                aria-live="polite">
+
+                Select a career to generate your personalized plan.
+
+            </p>
+
+
+            <div id="skillPlanResults" hidden>
+
+                <h3 id="skillPlanCareerName"></h3>
+
+                <div id="skillPlanContent">
+
+                    <!-- JavaScript loads personalized plan here -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================== -->
+        <!-- CAREER PROGRESS DASHBOARD -->
+        <!-- ===================================== -->
+
+        <section id="learningDashboard"
+            class="results-section learning-dashboard-section"
+            aria-live="polite">
+
+            <div class="section-heading">
+
+                <span>TRACK YOUR GROWTH</span>
+
+                <h2>Career Progress Dashboard</h2>
+
+                <p>
+                    Track your completed topics and monitor
+                    your learning progress.
+                </p>
+
+            </div>
+
+
+            <!-- CAREER SELECTION -->
+            <div class="learning-dashboard-controls">
+
+                <label for="learningDashboardCareer">
+                    Select Your Career
+                </label>
+
+                <select id="learningDashboardCareer">
+
+                    <option value="">Choose a career</option>
+
+                    <option value="Python Developer">
+                        Python Developer
+                    </option>
+
+                    <option value="Web Developer">
+                        Web Developer
+                    </option>
+
+                    <option value="Java Developer">
+                        Java Developer
+                    </option>
+
+                    <option value="AI Engineer">
+                        AI Engineer
+                    </option>
+
+                    <option value="Data Analyst">
+                        Data Analyst
+                    </option>
+
+                    <option value="Database Developer">
+                        Database Developer
+                    </option>
+
+                </select>
+
+
+                <button type="button"
+                    id="loadLearningDashboardButton"
+                    class="primary-button">
+
+                    View My Progress →
+
+                </button>
+
+            </div>
+
+
+            <!-- STATUS MESSAGE -->
+            <p id="learningDashboardMessage"
+                role="status"
+                aria-live="polite">
+
+                Select a career to view your learning progress.
+
+            </p>
+
+
+            <!-- DASHBOARD RESULTS -->
+            <div id="learningDashboardResults" hidden>
+
+                <h3 id="learningDashboardCareerName"></h3>
+
+
+                <!-- SUMMARY CARDS -->
+                <div class="feature-grid learning-summary-grid">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">📚</div>
+
+                        <h3>Total Topics</h3>
+
+                        <p id="learningTotalTopics">0</p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">✅</div>
+
+                        <h3>Completed</h3>
+
+                        <p id="learningCompletedTopics">0</p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">🎯</div>
+
+                        <h3>Remaining</h3>
+
+                        <p id="learningRemainingTopics">0</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OVERALL PROGRESS -->
+                <div class="learning-overall-progress">
+
+                    <h3>Overall Learning Progress</h3>
+
+                    <div class="learning-progress-heading">
+
+                        <span>Completion</span>
+
+                        <strong id="learningOverallPercentage">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="learning-progress-track">
+
+                        <div id="learningOverallProgressBar"
+                            class="learning-progress-fill">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SKILL-WISE PROGRESS -->
+                <div class="learning-skill-progress">
+
+                    <h3>Skill-wise Progress</h3>
+
+                    <div id="learningSkillProgressContent">
+
+                        <!-- JavaScript loads skill progress here -->
+
+                    </div>
+
+                </div>
+
+
+                <!-- REFRESH BUTTON -->
+                <button type="button"
+                    id="refreshLearningDashboardButton"
+                    class="secondary-button">
+
+                    ↻ Refresh Progress
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CAREER RECOMMENDATIONS -->
+        <section id="careerRecommendations"
+            class="results-section"
+            aria-live="polite">
+
+            <div class="section-heading">
+
+                <span>YOUR FUTURE PATH</span>
+
+                <h2>Top Career Recommendations</h2>
+
+                <p>
+                    Explore career paths based on your skill assessment.
+                </p>
+
+            </div>
+
+            <div id="recommendationsContent">
+
+                <p>
+                    Complete your assessment to see your career recommendations.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CAREER DETAILS -->
+        <section id="careerDetails"
+            class="results-section"
+            hidden
+            aria-live="polite">
+
+            <div class="section-heading">
+
+                <span>EXPLORE YOUR FUTURE</span>
+
+                <h2>Career Details</h2>
+
+                <p>
+                    Explore the skills, learning roadmap and projects
+                    required for your selected career.
+                </p>
+
+            </div>
+
+            <div id="careerDetailsContent">
+
+                <p>
+                    Select View Details to explore a career.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOGOUT -->
+        <button type="button"
+            id="logoutButton"
+            class="primary-button">
+
+            Logout
+
+        </button>
+
+        <p id="dashboardMessage" role="status"></p>
+
+    </section>
+
+
+<!-- ================================= -->
+<!-- CAREERPATH AI CHATBOT -->
+<!-- ================================= -->
+
+<div id="chatbotWidget" class="chatbot-widget">
+
+    <button
+        type="button"
+        id="chatbotToggle"
+        class="chatbot-toggle"
+        aria-label="Open CareerPath AI Assistant">
+        ✦
+    </button>
+
+    <div id="chatbotWindow" class="chatbot-window" hidden>
+
+        <div class="chatbot-header">
+            <div>
+                <h3>CareerPath AI Assistant</h3>
+                <p>Your career guidance assistant</p>
+            </div>
+
+            <button
+                type="button"
+                id="chatbotClose"
+                aria-label="Close chatbot">
+                ×
+            </button>
+        </div>
+
+        <div
+            id="chatbotMessages"
+            class="chatbot-messages"
+            aria-live="polite">
+
+            <div class="chat-message bot-message">
+                Hello! Welcome to CareerPath AI.
+                Ask me about careers, Python, skills,
+                roadmaps or internships.
+            </div>
+
+        </div>
+
+        <form id="chatbotForm" class="chatbot-input-area">
+
+            <input
+                type="text"
+                id="chatbotInput"
+                placeholder="Ask your career question..."
+                maxlength="1000"
+                autocomplete="off"
+                required>
+
+            <button type="submit" id="chatbotSend">
+                Send
+            </button>
+
+        </form>
+
+        <p id="chatbotStatus" role="status"></p>
+
+    </div>
+
+</div>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>CareerPath AI</h3>
+
+        <p>Build your skills. Shape your future.</p>
+
+        <p>© 2026 CareerPath AI</p>
+
+    </footer>
+
+</body>
+</html>
